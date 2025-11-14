@@ -1,0 +1,45 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+.kicker {
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.8em;
+    letter-spacing: 0.05rem;
+}
+
+.section {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .section {
+        grid-template-columns: 1fr;
+
+    }
+}
+
+.subsection {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.subsectionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.subsectionTitle {
+    font-weight: 600;
+
+}
+
+.pipe {
+    margin: 0 0.5rem;
+}
