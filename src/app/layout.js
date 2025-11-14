@@ -2,6 +2,8 @@ import {Red_Hat_Mono} from "next/font/google";
 import "./globals.css";
 import styles from "./page.module.css";
 import {Main} from '@/components/Main/Main';
+import { Analytics } from '@vercel/analytics/next';
+
 
 const font = Red_Hat_Mono({subsets: ["latin"]});
 
@@ -17,6 +19,7 @@ export default function RootLayout({children}) {
             <Main>
                 {children}
             </Main>
+            <Analytics />
         </body>
         </html>
     );
