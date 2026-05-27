@@ -5,10 +5,10 @@
 }
 
 .projectLinks {
-    /*display: flex;*/
-    /*flex-direction: column;*/
-    /*justify-content: flex-start;*/
-    /*gap: 1em;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1em;
 }
 
 .columnWrapper {
@@ -40,7 +40,7 @@
 }
 
 .section {
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
     /*padding: 1em;*/
 }
 

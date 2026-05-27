@@ -1,41 +1,55 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import styles from './page.module.css';
-import {creativeProjects, professionalProjects} from './../../data/projects.js';
 import Link from "next/link";
-import R3FDComponent from "@/components/R3FComponent/R3FComponent";
-import ThreeDComponent from "@/components/ThreeDComponent/ThreeDComponent";
+
+function getImageUrl(project) {
+    const files = project.properties?.imageUrl?.files;
+    if (!files?.length) return null;
+    const f = files[0];
+    return f.type === 'external' ? f.external.url : f.file?.url ?? null;
+}
+
+function getName(project) {
+    return project.properties?.Name?.title?.[0]?.plain_text ?? 'Untitled';
+}
 
 export default function ProjectsPage() {
+    const [projects, setProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        fetch('/api/work')
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to fetch projects');
+                return res.json();
+            })
+            .then(data => {
+                setProjects(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                setError(err.message);
+                setLoading(false);
+            });
+    }, []);
+
+    if (loading) return <div className="page"><p>Loading...</p></div>;
+    if (error) return <div className="page"><p>Error: {error}</p></div>;
+
     return <div className="page">
-
-        <h2 className={styles.gridTitle} id="professional-projects">Professional Work</h2>
         <div className={styles.grid}>
-            {
-                Object.keys(professionalProjects).map((id, i) => {
-                    const project = professionalProjects[id];
-                    return <Link key={i} className={styles.project} href={`/project/${id}`}>
-                        <img loading="lazy" className={styles.projectImage} src={`/assets/${project.imageUrl}`} alt={project.name}/>
-                        {/*<R3FDComponent image={`assets/${project.imageUrl}`} />*/}
-                        {/*<ThreeDComponent />*/}
-                        <span className={styles.projectName}>{project.name}</span>
-                    </Link>
-                })
-            }
-
+            {projects.map((project, i) => {
+                const imageUrl = getImageUrl(project);
+                const name = getName(project);
+                const slug = project.properties?.slug?.rich_text?.[0]?.plain_text ?? project.id;
+                return <Link key={project.id ?? i} className={styles.project} href={`/project/${slug}`}>
+                    {imageUrl && <img loading="lazy" className={styles.projectImage} src={imageUrl} alt={name} />}
+                    <span className={styles.projectName}>{name}</span>
+                </Link>;
+            })}
         </div>
-
-        <h2 className={styles.gridTitle} id="creative-projects">Creative Projects</h2>
-        <div className={styles.grid}>
-            {
-                Object.keys(creativeProjects).map((id, i) => {
-                    const project = creativeProjects[id];
-                    return <Link key={i} className={styles.project} href={`/project/${id}`}>
-                        <img loading="lazy" className={styles.projectImage} src={`/assets/${project.imageUrl}`} alt={project.name}/>
-                        {/*<R3FDComponent image={`assets/${project.imageUrl}`} />*/}
-                        <span className={styles.projectName}>{project.name}</span>
-                    </Link>
-                })
-            }
-        </div>
-
-    </div>
+    </div>;
 }
