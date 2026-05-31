@@ -6,13 +6,21 @@ const notion = new Client({
     auth: process.env.NOTION_TOKEN,
 });
 
-export async function getProjects() {
+export async function getProjects({ type }) {
+    let filter = {};
+    if (type) {
+        filter = {
+            property: "type",
+            select: { equals: type }
+        }
+    }
     const databaseResponse = await notion.databases.retrieve({
         database_id: WORK_DATABASE_ID,
     });
     const datasourceId = databaseResponse?.data_sources?.[0]?.id;
     const response = await notion.dataSources.query({
         data_source_id: datasourceId,
+        filter,
     });
     return response.results;
 }
@@ -25,8 +33,8 @@ export async function getProjectById(id) {
     return { page, blocks: blocks.results };
 }
 
-export async function getProjectBySlug(slug) {
-    const projects = await getProjects();
+export async function getProjectBySlug({ type, slug }) {
+    const projects = await getProjects({ type });
     const match = projects.find(p =>
         p.properties?.slug?.rich_text?.[0]?.plain_text === slug
     );

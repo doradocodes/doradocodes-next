@@ -1,94 +1,65 @@
 'use client'
 
-import React, {useEffect, useRef, useState} from "react";
-import gsap from "gsap";
-import {useGSAP} from '@gsap/react';
-import {TextPlugin} from "gsap/TextPlugin";
+import { useRef } from "react";
+import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
 
-gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(TextPlugin);
-
-const DESCRIPTION_TEXT = [
-    "Welcome! ",
-    "I'm Dora, an engineer, designer, and educator based in NYC. ",
-    "I create a wide variety of immersive, intentional [things] with technology. ",
-    'Click "Work" in the menu to see my projects, or press [Enter].',
+const FONTS = [
+    { maxDist: 100,  font: 'Redaction100' },
+    { maxDist: 200,  font: 'Redaction70' },
+    { maxDist: 350,  font: 'Redaction50' },
+    { maxDist: 500,  font: 'Redaction35' },
+    { maxDist: Infinity, font: 'Redaction10' },
 ];
 
+const FRAMES = Array.from({ length: 35 }, (_, i) =>
+    `/assets/folder_animation/folder_animation_${String(i + 2).padStart(5, '0')}.png`
+);
+
 export default function Home() {
-    const [hasPlayed, setHasPlayed] = useState(false);
-    const decorationEl = useRef(null);
-    const audioEl = useRef(null);
-    const tooltipEl = useRef(null);
-    let tl;
+    const h1Ref = useRef(null);
 
-    useGSAP(() => {
-        tl = gsap.timeline({
-            onComplete: () => {
-                if (audioEl.current) {
-                    audioEl.current.pause();
-                }
-            }
-        });
-        tl.to('.decoration', {
-            delay: 1,
-            opacity: 1,
-            duration: 1,
-            ease: "power4.out",
-        });
-        tl.to('.description', {
-            opacity: 1,
-            duration: 1,
-            ease: "power4.out",
-        });
-    }, []);
+    const timerRef = useRef(null);
 
-    const onDecoClick = () => {
-        if (hasPlayed) return;
-        if (!audioEl.current.isPlaying) {
-            audioEl.current.play();
-        }
-        tooltipEl.current.style.display = 'none';
+    const onMouseMove = (e) => {
+        if (timerRef.current) return;
+        timerRef.current = setTimeout(() => {
+            timerRef.current = null;
+            const el = h1Ref.current;
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+            const { font } = FONTS.find(f => dist <= f.maxDist);
+            el.style.fontFamily = `'${font}', serif`;
+        }, 300);
+    };
 
-        DESCRIPTION_TEXT.forEach((text, index) => {
-            tl.to(`.description-text:nth-child(${index + 1})`, {
-                text: text,
-                duration: text.length * 0.05,
-                ease: "none",
-                delay: 0.25,
-            });
-        });
-        decorationEl.current.classList.add('animate');
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                window.location.href = '/work';
-            }
-        }, {once: true});
-        setHasPlayed(true);
-    }
+    const onMouseLeave = () => {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+        const el = h1Ref.current;
+        if (!el) return;
+        el.style.fontFamily = "'Redaction35', serif";
+    };
 
-    return [
-        <div className="decoration" ref={decorationEl} onClick={onDecoClick}></div>,
-        <p className="description" onClick={onDecoClick}>
-            <audio style={{ display: 'none' }} ref={audioEl} src="/audio/Keyboard.m4a" className="keyboard-sound" preload="auto"></audio>
-            <span className="text">
-                <span className="caret">{'> '}</span>
-                <span>
-                    {
-                        DESCRIPTION_TEXT.map((text, index) => (
-                            <span key={index} className="description-text"></span>
-                        ))
-                    }
-                </span>
-                <span className="cursor">|</span>
-            </span>
-
-            <span className="placeholder">
-                {DESCRIPTION_TEXT.map((text, index) => (<span>{text}</span>))}
-            </span>
-            <div className="tooltip" ref={tooltipEl}>
-                <span className="tooltip-text">Click here</span>
+    return (
+        <div className="w-full h-full flex flex-col justify-center items-center">
+            <h1 ref={h1Ref} className="text-7xl" onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>Dora Do</h1>
+            <div className="flex gap-5 justify-center items-center">
+                <a href="/work">
+                    <CanvasAnimation frames={FRAMES} className="max-w-full w-[200px] h-auto cursor-pointer" fps={30} />
+                    <label className="text-center w-full block text-lg">Work</label>
+                </a>
+                <a href="/art">
+                    <CanvasAnimation frames={FRAMES} className="max-w-full w-[200px] h-auto cursor-pointer" fps={30} />
+                    <label className="text-center w-full block text-lg">Art</label>
+                </a>
+                <a href="/cv">
+                    <CanvasAnimation frames={FRAMES} className="max-w-full w-[200px] h-auto cursor-pointer" fps={30} />
+                    <label className="text-center w-full block text-lg">CV</label>
+                </a>
             </div>
-        </p>
-    ]
+        </div>
+    );
 }

@@ -2,7 +2,9 @@ import { getProjects } from '@/lib/notion';
 
 export async function GET(request) {
     try {
-        const results = await getProjects();
+        const { searchParams } = new URL(request.url);
+        const type = searchParams.get('type');
+        const results = await getProjects({ type });
         return new Response(JSON.stringify(results), {
             status: 200,
             headers: { "Content-Type": "application/json" },

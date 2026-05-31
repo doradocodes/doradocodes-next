@@ -1,6 +1,5 @@
 'use client'
 
-import styles from "./page.module.css";
 import {useState} from "react";
 
 export default function ContactPage() {
@@ -20,7 +19,7 @@ export default function ContactPage() {
 
     return <div className="page">
         <h2>Contact me</h2>
-        <div className={styles.content}>
+        <div className="flex flex-col gap-4 my-4">
             <p>
                 Instagram: <a target="_blank" href="https://www.instagram.com/doraymee/?hl=en">@doraymee</a>
             </p>
@@ -32,18 +31,18 @@ export default function ContactPage() {
             </p>
         </div>
 
-        {/*<form className={styles.form} onSubmit={handleFormSubmit} name="contact">*/}
-        {/*    <div className={styles.formRow}>*/}
+        {/*<form className="flex flex-col gap-4 my-4" onSubmit={handleFormSubmit} name="contact">*/}
+        {/*    <div className="flex flex-col gap-2">*/}
         {/*        <label>Name</label>*/}
         {/*        <input type="text" name="name" placeholder="Enter your name" required/>*/}
         {/*    </div>*/}
-        {/*    <div className={styles.formRow}v>*/}
+        {/*    <div className="flex flex-col gap-2">*/}
         {/*        <label>*/}
         {/*            Email*/}
         {/*        </label>*/}
         {/*        <input type="email" name="email" placeholder="Enter your email address" required/>*/}
         {/*    </div>*/}
-        {/*    <div className={styles.formRow}>*/}
+        {/*    <div className="flex flex-col gap-2">*/}
         {/*        <label>*/}
         {/*            Message*/}
         {/*        </label>*/}

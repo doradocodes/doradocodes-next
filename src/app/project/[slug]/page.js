@@ -1,5 +1,3 @@
-import styles from "./page.module.css";
-import classNames from "classnames";
 import NotionBlocks from "@/components/NotionBlocks/NotionBlocks";
 import { getProjectBySlug } from '@/lib/notion';
 
@@ -28,7 +26,7 @@ function getHeadings(blocks) {
 }
 
 export default async function ProjectPage({ params }) {
-    const { page, blocks } = await getProjectBySlug(params.slug);
+    const { page, blocks } = await getProjectBySlug({ slug: params.slug });
 
     const name = getProperty(page, 'Name', 'title');
     const summary = getProperty(page, 'summary', 'rich_text');
@@ -38,12 +36,12 @@ export default async function ProjectPage({ params }) {
     const headings = getHeadings(blocks);
 
     return <div className="page white-background">
-        <div className={classNames('content', styles.content)}>
-            <div className={styles.columnWrapper}>
-                <div className={styles.column}>
-                    <h1 className={styles.projectTitle}>{name}</h1>
+        <div className="content">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[3em]">
+                <div className="flex flex-col gap-[1em]">
+                    <h1 className="m-0 font-bold leading-[110%]">{name}</h1>
                     {(link || github) && (
-                        <div className={styles.projectLinks}>
+                        <div className="flex flex-col justify-start gap-[1em]">
                             {link && <a href={link} target="_blank" rel="noopener noreferrer">View Project</a>}
                             {github && <a href={github} target="_blank" rel="noopener noreferrer">Github</a>}
                         </div>
@@ -51,24 +49,13 @@ export default async function ProjectPage({ params }) {
                     {summary && <p>{summary}</p>}
                 </div>
                 {imageUrl && (
-                    <div className={styles.column}>
-                        <img className={styles.projectImage} src={imageUrl} alt={name} />
+                    <div className="flex flex-col gap-[1em]">
+                        <img className="w-full rounded-[5px] overflow-hidden" src={imageUrl} alt={name} />
                     </div>
                 )}
             </div>
 
-            {/*{headings.length > 0 && (*/}
-            {/*    <section className={styles.tableOfContents}>*/}
-            {/*        <h2 className={styles.sectionTitle}>Table of contents</h2>*/}
-            {/*        {headings.map((heading, i) => (*/}
-            {/*            <div key={i}>*/}
-            {/*                <a href={`#${heading.toLowerCase().replace(/\s+/g, '-')}`}>{heading}</a>*/}
-            {/*            </div>*/}
-            {/*        ))}*/}
-            {/*    </section>*/}
-            {/*)}*/}
-
-            <div className={styles.section}>
+            <div className="mb-16">
                 <NotionBlocks blocks={blocks} />
             </div>
         </div>

@@ -1,0 +1,80 @@
+'use client'
+
+import { useEffect, useRef } from "react";
+
+const FPS = 24;
+
+export default function CanvasAnimation({ frames, className, fps = FPS, repeat = false }) {
+    const canvasRef = useRef(null);
+    const imagesRef = useRef([]);
+    const rafRef = useRef(null);
+    const frameRef = useRef(0);
+    const playingRef = useRef(false);
+
+    useEffect(() => {
+        imagesRef.current = frames.map(src => {
+            const img = new Image();
+            img.src = src;
+            return img;
+        });
+
+        imagesRef.current[0].onload = () => {
+            const canvas = canvasRef.current;
+            if (!canvas) return;
+            canvas.width = imagesRef.current[0].naturalWidth;
+            canvas.height = imagesRef.current[0].naturalHeight;
+            canvas.getContext('2d').drawImage(imagesRef.current[0], 0, 0);
+        };
+    }, [frames]);
+
+    const startAnimation = () => {
+        if (playingRef.current) return;
+        playingRef.current = true;
+        const interval = 1000 / fps;
+        let last = 0;
+
+        const tick = (now) => {
+            if (!playingRef.current) return;
+            if (now - last >= interval) {
+                last = now;
+                const canvas = canvasRef.current;
+                const imgs = imagesRef.current;
+                if (canvas && imgs[frameRef.current]?.complete) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(imgs[frameRef.current], 0, 0);
+                }
+                const next = frameRef.current + 1;
+                if (next >= imgs.length && !repeat) {
+                    playingRef.current = false;
+                    return;
+                }
+                frameRef.current = next % imgs.length;
+            }
+            rafRef.current = requestAnimationFrame(tick);
+        };
+        rafRef.current = requestAnimationFrame(tick);
+    };
+
+    const stopAnimation = () => {
+        playingRef.current = false;
+        cancelAnimationFrame(rafRef.current);
+        frameRef.current = 0;
+        const canvas = canvasRef.current;
+        const imgs = imagesRef.current;
+        if (canvas && imgs[0]?.complete) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(imgs[0], 0, 0);
+        }
+    };
+
+    return (
+        <canvas
+            ref={canvasRef}
+            className={className}
+            onMouseEnter={startAnimation}
+            onMouseLeave={stopAnimation}
+        />
+    );
+}
