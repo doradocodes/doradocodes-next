@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
+import {NavArrowRight} from "iconoir-react";
 
 function getImageUrl(project) {
     const files = project.properties?.imageUrl?.files;
@@ -83,6 +84,10 @@ export default function ArtPage() {
         <div ref={contentRef} className="hidden opacity-0 transition-all ease-out duration-300">
             <div className="flex items-end gap-2 mb-6">
                 <a href="/">
+                    <h1 className="text-7xl font-medium">Dora Do</h1>
+                </a>
+                <NavArrowRight className="mb-3" width="3rem" height="3rem"/>
+                <a href="/">
                     <CanvasAnimation frames={FRAMES} className="max-w-full w-[80px] h-auto cursor-pointer pb-1" fps={30} />
                 </a>
                 <h1 className="text-7xl">Art</h1>
@@ -114,7 +119,7 @@ export default function ArtPage() {
                     ref={imgElRef}
                     src={hoverImage}
                     alt=""
-                    className="fixed pointer-events-none w-[70vw] h-auto object-cover z-50"
+                    className="fixed pointer-events-none w-[40vw] h-auto object-cover z-50"
                     style={{ left: mousePos.x, top: mousePos.y }}
                 />
             )}

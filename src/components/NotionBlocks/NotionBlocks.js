@@ -1,3 +1,5 @@
+'use client';
+
 function RichText({ richText }) {
     if (!richText?.length) return null;
     return richText.map((t, i) => {
@@ -27,7 +29,7 @@ export default function NotionBlocks({ blocks }) {
                 items.push(<li key={i}><RichText richText={blocks[i].bulleted_list_item.rich_text} /></li>);
                 i++;
             }
-            rendered.push(<ul key={`ul-${i}`}>{items}</ul>);
+            rendered.push(<ul key={`ul-${i}`} className="list-disc">{items}</ul>);
             continue;
         }
 
@@ -47,17 +49,17 @@ export default function NotionBlocks({ blocks }) {
                 break;
             case 'heading_1': {
                 const text = block.heading_1.rich_text.map(t => t.plain_text).join('');
-                rendered.push(<h1 key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_1.rich_text} /></h1>);
+                rendered.push(<h1 className="text-3xl" key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_1.rich_text} /></h1>);
                 break;
             }
             case 'heading_2': {
                 const text = block.heading_2.rich_text.map(t => t.plain_text).join('');
-                rendered.push(<h2 key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_2.rich_text} /></h2>);
+                rendered.push(<h2 className="text-2xl" key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_2.rich_text} /></h2>);
                 break;
             }
             case 'heading_3': {
                 const text = block.heading_3.rich_text.map(t => t.plain_text).join('');
-                rendered.push(<h3 key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_3.rich_text} /></h3>);
+                rendered.push(<h3 className="text-xl" key={block.id} id={text.toLowerCase().replace(/\s+/g, '-')}><RichText richText={block.heading_3.rich_text} /></h3>);
                 break;
             }
             case 'code':
@@ -98,5 +100,5 @@ export default function NotionBlocks({ blocks }) {
         i++;
     }
 
-    return <>{rendered}</>;
+    return <div className="flex flex-col gap-2">{rendered}</div>;
 }

@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
 
 const FPS = 24;
 
-export default function CanvasAnimation({ frames, className, fps = FPS, repeat = false }) {
+const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className, fps = FPS, repeat = false, onLoad }, ref) {
     const canvasRef = useRef(null);
     const imagesRef = useRef([]);
     const rafRef = useRef(null);
@@ -24,6 +24,7 @@ export default function CanvasAnimation({ frames, className, fps = FPS, repeat =
             canvas.width = imagesRef.current[0].naturalWidth;
             canvas.height = imagesRef.current[0].naturalHeight;
             canvas.getContext('2d').drawImage(imagesRef.current[0], 0, 0);
+            onLoad?.();
         };
     }, [frames]);
 
@@ -57,17 +58,40 @@ export default function CanvasAnimation({ frames, className, fps = FPS, repeat =
     };
 
     const stopAnimation = () => {
-        playingRef.current = false;
         cancelAnimationFrame(rafRef.current);
-        frameRef.current = 0;
-        const canvas = canvasRef.current;
-        const imgs = imagesRef.current;
-        if (canvas && imgs[0]?.complete) {
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(imgs[0], 0, 0);
-        }
+        playingRef.current = true;
+        const interval = 1000 / fps;
+        let last = 0;
+
+        const tick = (now) => {
+            if (!playingRef.current) return;
+            if (now - last >= interval) {
+                last = now;
+                const canvas = canvasRef.current;
+                const imgs = imagesRef.current;
+                if (frameRef.current <= 0) {
+                    playingRef.current = false;
+                    frameRef.current = 0;
+                    if (canvas && imgs[0]?.complete) {
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(imgs[0], 0, 0);
+                    }
+                    return;
+                }
+                frameRef.current -= 1;
+                if (canvas && imgs[frameRef.current]?.complete) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(imgs[frameRef.current], 0, 0);
+                }
+            }
+            rafRef.current = requestAnimationFrame(tick);
+        };
+        rafRef.current = requestAnimationFrame(tick);
     };
+
+    useImperativeHandle(ref, () => ({ start: startAnimation, stop: stopAnimation }));
 
     return (
         <canvas
@@ -77,4 +101,6 @@ export default function CanvasAnimation({ frames, className, fps = FPS, repeat =
             onMouseLeave={stopAnimation}
         />
     );
-}
+});
+
+export default CanvasAnimation;
