@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
 import clsx from "clsx";
 
@@ -23,7 +23,16 @@ export default function Home() {
     const timerRef = useRef(null);
     const loadedRef = useRef(0);
     const [ready, setReady] = useState(false);
-    const [hover, setHover] = useState(false);
+    const [hoverTitle, setHoverTitle] = useState(false);
+    const [showFolders, setShowFolders] = useState(false);
+    const [foldersReady, setFoldersReady] = useState(false);
+    const [hoverFolder, setHoverFolder] = useState(false);
+
+    useEffect(() => {
+        if (!showFolders) { setFoldersReady(false); return; }
+        const id = requestAnimationFrame(() => setFoldersReady(true));
+        return () => cancelAnimationFrame(id);
+    }, [showFolders]);
 
     const onLoad = () => {
         loadedRef.current += 1;
@@ -32,69 +41,67 @@ export default function Home() {
         }
     };
 
-    const onMouseMove = (e) => {
-        if (timerRef.current) return;
-        timerRef.current = setTimeout(() => {
-            timerRef.current = null;
-            const el = h1Ref.current;
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-            const { font } = FONTS.find(f => dist <= f.maxDist);
-            el.style.fontFamily = `'${font}', serif`;
-        }, 300);
-    };
-
-    const onMouseLeave = () => {
-        clearTimeout(timerRef.current);
-        timerRef.current = null;
-        const el = h1Ref.current;
-        if (!el) return;
-        el.style.fontFamily = "'Redaction35', serif";
-    };
-
     return (
         <div className="w-full h-full flex flex-col justify-center items-center">
-            {!ready && (
-                <div className="absolute inset-0 flex items-center justify-center">
-                    {/*<div className="w-10 h-10 border-4 border-app-border border-t-font-dark rounded-full animate-spin" />*/}
+            <h1
+                ref={h1Ref}
+                className={clsx([
+                    'text-7xl transition-all duration-1000 cursor-default select-none',
+                    {
+                        'opacity-0 blur-xl translate-y-4': !ready
+                    },
+                    {
+                        'opacity-100 blur-0 translate-y-0': ready
+                    },
+                    {
+                        'redaction35': !hoverTitle,
+                    },
+                    {
+                        'redaction50': hoverTitle,
+                    }
+                ])}
+                onMouseEnter={() => setHoverTitle(true)}
+                onMouseLeave={() => setHoverTitle(false)}
+            >Dora Do</h1>
+            <div
+                // className={`${showFolders ? 'hidden' : 'flex'} flex-col items-center`}
+                className={clsx([
+                    {
+                        'opacity-0 blur-xl translate-y-4': !ready
+                    },
+                    {
+                        'opacity-100 blur-0 translate-y-0': ready
+                    },
+                    'flex-col items-center transition-all delay-1000 duration-1000 cursor-default select-none',
+                    { 'hidden': showFolders },
+                    { 'flex': !showFolders },
+                ])}
+                onMouseOver={() => setHoverFolder(true)}
+                onMouseLeave={() => setHoverFolder(false)}
+            >
+                <div onClick={() => setShowFolders(true)}>
+                    <CanvasAnimation
+                        frames={FRAMES}
+                        className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
+                        fps={60}
+                        onLoad={onLoad}
+                    />
                 </div>
-            )}
-            <div className={`flex flex-col items-center p-4`}>
-                <h1
-                    ref={h1Ref}
-                    className={clsx([
-                        'text-7xl transition-all delay-300 duration-1000 cursor-default select-none',
-                        {
-                            'opacity-0 blur-xl translate-y-4': !ready
-                        },
-                        {
-                            'opacity-100 blur-0 translate-y-0': ready
-                        },
-                        {
-                            'redaction35': !hover,
-                        },
-                        {
-                            'redaction50': hover,
-                        }
-                    ])}
-                    onMouseEnter={() => setHover(true)}
-                    onMouseLeave={() => setHover(false)}
-                >Dora Do</h1>
-                <div className={`flex gap-4 md:gap-10 justify-center items-center delay-1000 transition-all duration-1000 ${ready ? 'opacity-100 blur-0 translate-y-0' : 'opacity-0 blur-xl translate-y-4'}`}>
-                    <a href="/work">
+                <span className={`${hoverFolder ? 'md:opacity-1' : 'md:opacity-0'} transition-all ease-out duration-300 `}>(Click to open)</span>
+            </div>
+            <div className="flex flex-col items-center p-4">
+                <div className={`${showFolders ? 'flex' : 'hidden'} gap-4 md:gap-10 justify-center items-center`}>
+                    <a href="/work" className={`transition-all duration-700 ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
                         <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block text-lg font-thin">Work</label>
+                        <label className="text-center w-full block ">Work</label>
                     </a>
-                    <a href="/art">
+                    <a href="/art" className={`transition-all duration-700  ${foldersReady ? 'opacity-100' : 'opacity-0'}`}>
                         <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:-rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block text-lg font-thin">Art</label>
+                        <label className="text-center w-full block ">Art</label>
                     </a>
-                    <a href="/cv">
+                    <a href="/cv" className={`transition-all duration-700  ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-16'}`}>
                         <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block text-lg font-thin">CV</label>
+                        <label className="text-center w-full block ">CV</label>
                     </a>
                 </div>
             </div>

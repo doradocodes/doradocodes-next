@@ -6,10 +6,6 @@ import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
 import {getImageUrl} from "@/utils/notion";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
-function getName(project) {
-    return project.properties?.Name?.title?.[0]?.plain_text ?? 'Untitled';
-}
-
 const FRAMES = Array.from({length: 35}, (_, i) =>
     `/assets/folder_animation/folder_animation_${String(i + 2).padStart(5, '0')}.png`
 );
@@ -106,8 +102,8 @@ export default function ProjectsPage() {
                     <ul>
                         {projects.map((project, i) => {
                             const imageUrl = getImageUrl(project);
-                            const name = getName(project);
-                            const slug = project.properties?.slug?.rich_text?.[0]?.plain_text ?? project.id;
+                            const name = project.name ?? 'Untitled';
+                            const slug = project.slug ?? project.id;
                             return <li key={project.id ?? i}>
                                 <Link
                                     href={`/project/${slug}`}
@@ -115,7 +111,7 @@ export default function ProjectsPage() {
                                     onMouseLeave={() => setHoverImage(null)}
                                 >
                             <span
-                                className="w-full block text-3xl md:text-5xl font-serif font-medium"
+                                className="w-full block text-3xl md:text-5xl font-serif font-medium redaction10"
                                 onMouseEnter={e => e.currentTarget.classList.add('redaction50')}
                                 onMouseLeave={e => e.currentTarget.classList.remove('redaction50')}
                             >{name}</span>
@@ -131,6 +127,8 @@ export default function ProjectsPage() {
                             alt=""
                             className="fixed pointer-events-none w-[20vw] h-auto object-cover z-50"
                             style={{left: mousePos.x, top: mousePos.y}}
+                            decoding="async"
+                            loading="eager"
                         />
                     )}
                 </>

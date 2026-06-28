@@ -56,7 +56,7 @@
     --font-color: #1a1a1a;
     --font-color-dark: #4f4f4f;
     --font-color-header: white;
-    --font-size: 20px;
+    --font-size: 18px;
     --background-color: #f6f6f6;
     --blue-1: #0375CB;
     --blue-2: #61BCFC;
@@ -94,8 +94,8 @@ body {
 
     height: 100%;
     overflow: hidden;
-    font-family: 'Inter', sans-serif;
-    font-weight: 100;
+    font-family: system-ui, sans-serif;
+    /*font-weight: 100;*/
     line-height: 130%;
 }
 
@@ -129,7 +129,6 @@ a {
     color: inherit;
     text-decoration: none;
     display: inline-block;
-    font-weight: 600;
 }
 
 .home-link {
@@ -240,7 +239,6 @@ button:hover {
 .page.white-background {
     padding: 3rem;
     background: var(--background-color);
-    border-radius: 2rem;
     color: var(--font-color-dark);
     box-shadow: var(--shadow);
 }
