@@ -12,8 +12,8 @@ const components = {
         normal: ({ children }) => <p className="col-span-full">{children}</p>,
     },
     list: {
-        bullet: ({ children }) => <ul className="col-span-full list-disc">{children}</ul>,
-        number: ({ children }) => <ol className="col-span-full">{children}</ol>,
+        bullet: ({ children }) => <ul className="col-span-full list-disc [&>li]:mb-2">{children}</ul>,
+        number: ({ children }) => <ol className="col-span-full list-decimal ml-[1em] [&>li]:mb-2">{children}</ol>,
     },
     marks: {
         code: ({ children }) => <code>{children}</code>,
@@ -28,7 +28,7 @@ const components = {
     types: {
         image: ({ value }) => (
             <img
-                src={urlFor(value).width(800).url()}
+                src={urlFor(value)?.width(800)?.url()}
                 alt={value?.alt || ''}
                 style={{ maxWidth: '100%' }}
                 loading="lazy"

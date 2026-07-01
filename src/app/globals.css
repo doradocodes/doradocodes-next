@@ -79,6 +79,7 @@ body {
     height: 100%;
     max-width: 100vw;
     overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -90,17 +91,13 @@ body {
     scroll-behavior: smooth;
 
     display: flex;
-    /*padding: 2rem;*/
 
     height: 100%;
     overflow: hidden;
     font-family: system-ui, sans-serif;
-    /*font-weight: 100;*/
-    line-height: 130%;
 }
 
 h1 {
-    /*font-family: 'Redaction35', serif;*/
     line-height: 100%;
 }
 
@@ -118,6 +115,10 @@ h1 {
 
 .redaction50 {
     font-family: 'Redaction50', serif;
+}
+
+.redaction70 {
+    font-family: 'Redaction70', serif;
 }
 
 .redaction100 {
@@ -455,6 +456,7 @@ ul li {
 }
 
 .link {
+    font-weight: bold;
     &:after {
         content: "↗";
         margin-left: 0.5rem;
