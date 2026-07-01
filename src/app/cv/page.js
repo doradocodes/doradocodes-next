@@ -11,7 +11,7 @@ const FRAMES = Array.from({ length: 35 }, (_, i) =>
 export default function CVPage() {
     return <div className="page">
         <Breadcrumb items={[
-            { label: 'Dora Do', href: '/', icon: false },
+            { label: 'Dora Do', href: '/', icon: true },
             { label: 'CV', href: '/cv', icon: true },
         ]} />
 

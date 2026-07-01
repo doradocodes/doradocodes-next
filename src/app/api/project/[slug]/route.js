@@ -4,7 +4,15 @@ export async function GET(request, { params }) {
     try {
         const project = await client.fetch(
             `*[_type == "project" && slug.current == $slug][0] {
-                _id, name, slug, image, summary, sections, tags
+                _id, name, slug, type, image, summary, tags, links,
+                sections[]{
+                    title,
+                    columns,
+                    content[]{
+                        ...,
+                        file{ asset->{ url } }
+                    }
+                }
             }`,
             { slug: params.slug }
         );
@@ -13,7 +21,9 @@ export async function GET(request, { params }) {
             id: project._id,
             name: project.name,
             slug: project.slug?.current,
+            type: project.type,
             tags: project.tags || [],
+            links: project.links || [],
             imageUrl: project.image ? urlFor(project.image).width(1600).height(1200).url() : null,
             summary: project.summary,
             sections: project.sections,

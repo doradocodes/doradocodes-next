@@ -79,7 +79,7 @@ export default function ArtPage() {
         <div
             className={`transition-opacity ease-out duration-300 ${loadingHidden ? '' : 'hidden'} ${contentVisible ? '' : 'opacity-0'}`}>
             <Breadcrumb items={[
-                { label: 'Dora Do', href: '/', icon: false },
+                { label: 'Dora Do', href: '/', icon: true },
                 { label: 'Art', href: '/art', icon: true },
             ]} />
 
@@ -97,7 +97,7 @@ export default function ArtPage() {
                                     onMouseLeave={() => setHoverImage(null)}
                                 >
                                     <span
-                                        className="w-full block text-3xl md:text-5xl font-serif font-medium"
+                                        className="w-full block text-3xl md:text-5xl font-serif font-medium redaction10"
                                         onMouseEnter={e => e.currentTarget.classList.add('redaction50')}
                                         onMouseLeave={e => e.currentTarget.classList.remove('redaction50')}
                                     >{name}</span>

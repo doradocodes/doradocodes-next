@@ -60,15 +60,22 @@ export default function ProjectPage({ params }) {
 
                 <Breadcrumb items={[
                     { label: 'Dora Do', href: '/', icon: true },
-                    { label: 'Work', href: '/work', icon: true },
+                    { label: project.type === 'art' ? 'Art' : 'Work', href: project.type === 'art' ? '/art' : '/work', icon: true },
                     { label: project.name, href: '#', icon: true },
                 ]} />
 
                 <div className="grid lg:grid-cols-[1fr_3fr] gap-4">
                     <div className="sticky">
-                        <h1 className="redaction35 text-5xl mb-4 cursor-default">{project.name}</h1>
+                        <h1 className="redaction35 text-2xl md:text-5xl leading-tight mb-4 cursor-default">{project.name}</h1>
+                        {project.links?.length > 0 && (
+                            <div className="flex flex-col gap-4 mb-6">
+                                {project.links.map((link, i) => (
+                                    <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className="link">{link.label}</a>
+                                ))}
+                            </div>
+                        )}
                         {project.tags?.length > 0 && (
-                            <div className="flex gap-2 flex-wrap mb-6 max-w-[1000px] mx-auto">
+                            <div className="flex gap-2 flex-wrap mb-4 max-w-[1000px] mx-auto">
                                 {project.tags.map(tag => (
                                     <span key={tag} className="text-xs uppercase tracking-widest border border-app-border px-2 py-1">{tag}</span>
                                 ))}
@@ -98,7 +105,7 @@ export default function ProjectPage({ params }) {
                             {project.sections?.map((section, i) => (
                                 <div key={i}>
                                     {section.title && <h2 className="text-2xl font-medium mb-4">{section.title}</h2>}
-                                    <SanityBlocks content={section.content} />
+                                    <SanityBlocks content={section.content} columns={section.columns} />
                                 </div>
                             ))}
                         </div>

@@ -4,8 +4,15 @@ import { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
 
 const FPS = 24;
 
-const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className, fps = FPS, repeat = false, onLoad }, ref) {
+const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className, fps = FPS, repeat = false, onLoad, soundEffect }, ref) {
     const canvasRef = useRef(null);
+    const audioRef = useRef(null);
+
+    useEffect(() => {
+        if (!soundEffect) return;
+        audioRef.current = new Audio(soundEffect);
+        audioRef.current.preload = 'auto';
+    }, [soundEffect]);
     const imagesRef = useRef([]);
     const rafRef = useRef(null);
     const frameRef = useRef(0);
@@ -99,6 +106,11 @@ const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className,
             className={className}
             onMouseEnter={startAnimation}
             onMouseLeave={stopAnimation}
+            onClick={() => {
+                if (!audioRef.current) return;
+                audioRef.current.currentTime = 0;
+                audioRef.current.play();
+            }}
         />
     );
 });

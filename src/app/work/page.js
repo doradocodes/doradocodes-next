@@ -90,7 +90,7 @@ export default function ProjectsPage() {
         <div
             className={`transition-opacity ease-out duration-300 ${loadingHidden ? '' : 'hidden'} ${contentVisible ? '' : 'opacity-0'}`}>
             <Breadcrumb items={[
-                {label: 'Dora Do', href: '/', icon: false},
+                {label: 'Dora Do', href: '/', icon: true},
                 {label: 'Work', href: '/work', icon: true},
             ]}/>
 

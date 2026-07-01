@@ -5,15 +5,15 @@ import { urlFor } from '@/lib/sanity';
 
 const components = {
     block: {
-        h1: ({ children }) => <h1 className="text-3xl">{children}</h1>,
-        h2: ({ children }) => <h2 className="text-2xl">{children}</h2>,
-        h3: ({ children }) => <h3 className="text-xl">{children}</h3>,
-        blockquote: ({ children }) => <blockquote>{children}</blockquote>,
-        normal: ({ children }) => <p>{children}</p>,
+        h1: ({ children }) => <h1 className="col-span-full text-3xl">{children}</h1>,
+        h2: ({ children }) => <h2 className="col-span-full text-2xl">{children}</h2>,
+        h3: ({ children }) => <h3 className="col-span-full text-xl">{children}</h3>,
+        blockquote: ({ children }) => <blockquote className="col-span-full">{children}</blockquote>,
+        normal: ({ children }) => <p className="col-span-full">{children}</p>,
     },
     list: {
-        bullet: ({ children }) => <ul className="list-disc">{children}</ul>,
-        number: ({ children }) => <ol>{children}</ol>,
+        bullet: ({ children }) => <ul className="col-span-full list-disc">{children}</ul>,
+        number: ({ children }) => <ol className="col-span-full">{children}</ol>,
     },
     marks: {
         code: ({ children }) => <code>{children}</code>,
@@ -36,7 +36,7 @@ const components = {
             />
         ),
         video: ({ value }) => {
-            const url = value?.url;
+            const url = value?.file?.asset?.url || value?.url;
             if (!url) return null;
             const isEmbed = url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com');
             return isEmbed
@@ -54,10 +54,15 @@ const components = {
     },
 };
 
-export default function SanityBlocks({ content }) {
+const GRID_COLS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' };
+
+export default function SanityBlocks({ content, columns = 1 }) {
     if (!content?.length) return null;
+    const gridClass = columns > 1
+        ? `grid md:${GRID_COLS[columns] ?? 'grid-cols-2'} gap-4`
+        : 'flex flex-col gap-2';
     return (
-        <div className="flex flex-col gap-2">
+        <div className={gridClass}>
             <PortableText value={content} components={components} />
         </div>
     );

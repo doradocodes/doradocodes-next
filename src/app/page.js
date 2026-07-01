@@ -20,7 +20,6 @@ const TOTAL = 3;
 
 export default function Home() {
     const h1Ref = useRef(null);
-    const timerRef = useRef(null);
     const loadedRef = useRef(0);
     const [ready, setReady] = useState(false);
     const [hoverTitle, setHoverTitle] = useState(false);
@@ -47,62 +46,76 @@ export default function Home() {
                 ref={h1Ref}
                 className={clsx([
                     'text-7xl transition-all duration-1000 cursor-default select-none',
-                    {
-                        'opacity-0 blur-xl translate-y-4': !ready
-                    },
-                    {
-                        'opacity-100 blur-0 translate-y-0': ready
-                    },
-                    {
-                        'redaction35': !hoverTitle,
-                    },
-                    {
-                        'redaction50': hoverTitle,
-                    }
+                    { 'opacity-0 blur-xl translate-y-4': !ready },
+                    { 'opacity-100 blur-0 translate-y-0': ready },
+                    { 'redaction35': !hoverTitle },
+                    { 'redaction50': hoverTitle },
                 ])}
                 onMouseEnter={() => setHoverTitle(true)}
                 onMouseLeave={() => setHoverTitle(false)}
             >Dora Do</h1>
             <div
-                // className={`${showFolders ? 'hidden' : 'flex'} flex-col items-center`}
-                className={clsx([
-                    {
-                        'opacity-0 blur-xl translate-y-4': !ready
-                    },
-                    {
-                        'opacity-100 blur-0 translate-y-0': ready
-                    },
-                    'flex-col items-center transition-all delay-1000 duration-1000 cursor-default select-none',
-                    { 'hidden': showFolders },
-                    { 'flex': !showFolders },
-                ])}
-                onMouseOver={() => setHoverFolder(true)}
-                onMouseLeave={() => setHoverFolder(false)}
+                className={clsx(
+                    'relative w-full transition-all duration-1000 delay-500 cursor-default select-none',
+                    ready ? 'opacity-100 blur-0 translate-y-0' : 'opacity-0 blur-xl translate-y-4',
+                )}
             >
-                <div onClick={() => setShowFolders(true)}>
-                    <CanvasAnimation
-                        frames={FRAMES}
-                        className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
-                        fps={60}
-                        onLoad={onLoad}
-                    />
+                <div
+                    className={clsx(
+                        !showFolders ? 'opacity-100 blur-0 translate-y-0 z-10' : 'opacity-0 blur-xl translate-y-4',
+                        'absolute top-0 w-full flex flex-col items-center transition-all duration-1000 cursor-default select-none',
+                    )}
+                    onMouseOver={() => setHoverFolder(true)}
+                    onMouseLeave={() => setHoverFolder(false)}
+                >
+                    <div onClick={() => setShowFolders(true)}>
+                        <CanvasAnimation
+                            frames={FRAMES}
+                            className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
+                            fps={60}
+                            onLoad={onLoad}
+                        />
+                    </div>
+                    <span className={`${hoverFolder ? 'md:opacity-1' : 'md:opacity-0'} transition-all ease-out duration-300 `}>Enter</span>
                 </div>
-                <span className={`${hoverFolder ? 'md:opacity-1' : 'md:opacity-0'} transition-all ease-out duration-300 `}>(Click to open)</span>
-            </div>
-            <div className="flex flex-col items-center p-4">
-                <div className={`${showFolders ? 'flex' : 'hidden'} gap-4 md:gap-10 justify-center items-center`}>
-                    <a href="/work" className={`transition-all duration-700 ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
-                        <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block ">Work</label>
-                    </a>
-                    <a href="/art" className={`transition-all duration-700  ${foldersReady ? 'opacity-100' : 'opacity-0'}`}>
-                        <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:-rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block ">Art</label>
-                    </a>
-                    <a href="/cv" className={`transition-all duration-700  ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-16'}`}>
-                        <CanvasAnimation frames={FRAMES} className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer" fps={60} onLoad={onLoad} />
-                        <label className="text-center w-full block ">CV</label>
-                    </a>
+                <div
+                    className={clsx(
+                        // showFolders ? 'opacity-100 blur-0 translate-y-0 z-10' : 'opacity-0 blur-xl translate-y-4',
+                        // 'transition-all duration-300 cursor-default select-none',
+                    )}
+                >
+                    <div className="gap-4 md:gap-10 flex justify-center items-center">
+                        <a href="/work" className={`transition-all duration-700 ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
+                            <CanvasAnimation
+                                frames={FRAMES}
+                                className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
+                                fps={60}
+                                onLoad={onLoad}
+                                soundEffect="audio/switch_005.ogg"
+                            />
+                            <label className="text-center w-full block ">Work</label>
+                        </a>
+                        <a href="/art" className={`transition-all duration-700  ${foldersReady ? 'opacity-100' : 'opacity-0'}`}>
+                            <CanvasAnimation
+                                frames={FRAMES}
+                                className="transition-all duration-500 hover:-rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
+                                fps={60}
+                                onLoad={onLoad}
+                                soundEffect="audio/switch_005.ogg"
+                            />
+                            <label className="text-center w-full block ">Art</label>
+                        </a>
+                        <a href="/cv" className={`transition-all duration-700  ${foldersReady ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-16'}`}>
+                            <CanvasAnimation
+                                frames={FRAMES}
+                                className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
+                                fps={60}
+                                onLoad={onLoad}
+                                soundEffect="audio/switch_005.ogg"
+                            />
+                            <label className="text-center w-full block ">CV</label>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

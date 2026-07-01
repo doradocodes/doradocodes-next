@@ -9,7 +9,7 @@ export default function CanvasAnimationLink({ href, frames, canvasClassName, fps
     return (
         <a
             href={href}
-            className="flex items-center gap-2"
+            className="flex items-start gap-2"
             onMouseEnter={() => animRef.current?.start()}
             onMouseLeave={() => animRef.current?.stop()}
         >
