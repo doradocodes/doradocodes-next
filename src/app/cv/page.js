@@ -22,7 +22,7 @@ export default function CVPage() {
                     {workExperience.map((job, i) =>
                         <div key={i} className="mb-3">
                             <p className="uppercase font-medium text-[0.8em] tracking-[0.05rem] text-gray-500 mb-2">{job.startYear}—{job.endYear}</p>
-                            <div className="flex justify-between items-center gap-1 mb-2">
+                            <div className="flex flex-col md:flex-row justify-between md:items-center gap-1 mb-2">
                                 <p className="font-medium mb-2">{job.title}<span className="mx-2">—</span>{job.company}</p>
                                 <p className="italic mb-2 text-sm">{job.location}</p>
                             </div>
