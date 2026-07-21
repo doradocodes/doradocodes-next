@@ -1,6 +1,5 @@
 import {Red_Hat_Mono} from "next/font/google";
 import "./globals.css";
-import styles from "./page.module.css";
 import {Main} from '@/components/Main/Main';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -15,7 +14,7 @@ export const metadata = {
 export default function RootLayout({children}) {
     return (
         <html lang="en">
-        <body className={font.className}>
+        <body>
             <Main>
                 {children}
             </Main>

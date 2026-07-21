@@ -1,6 +1,5 @@
-import styles from './projects.module.css';
 
-export const creativeProjects = {
+export const PROJECTS_DATA = {
     'unnetworked-camera': {
         name: 'The Un-networked Camera (2024)',
         imageUrl: 'eink_camera_00002.jpg',
@@ -34,7 +33,7 @@ export const creativeProjects = {
             {
                 title: 'Technical Details',
                 content: <div>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/eink_camera_00001.jpg" alt="eink camera"/>
                         <p>
                             The camera is built using a Raspberry Pi Zero W, a Raspberry Pi camera module, and a 2.13
@@ -61,7 +60,7 @@ export const creativeProjects = {
             // },
             {
                 title: 'Final Result',
-                content: <div className={styles.columnWrapper}>
+                content: <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                     <img src="/assets/eink_camera_00005.jpg" alt="eink camera"/>
                     <img src="/assets/eink_camera_00006.jpg" alt="eink camera"/>
                     <img src="/assets/eink_camera_00008.jpg" alt="eink camera"/>
@@ -80,7 +79,7 @@ export const creativeProjects = {
         sections: [
             {
                 content: <div>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/093A5771.jpg" alt="1"/>
                         <img src="/assets/093A5788.jpg" alt="2"/>
                     </div>
@@ -269,7 +268,7 @@ export const creativeProjects = {
                         me the basics of creating objects, manipulating cameras, and shading. For the first creative
                         coding
                         assignment, “Opposites”, I created a 3D object with alternated turning into a sun or moon.</p>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/ambient_watercolor_1.png" alt="1" className="image"/>
                         <img src="/assets/ambient_watercolor_2.png" alt="2" className="image"/>
                     </div>
@@ -326,7 +325,7 @@ export const creativeProjects = {
                         I wanted to have three potentiometers to represent the red, green, and blue values of the
                         brush’s color.
                     </p>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/ambient-watercolor-5.jpeg" alt="5" className="image"/>
                         <img src="/assets/ambient-watercolor-6.jpeg" alt="6" className="image"/>
                     </div>
@@ -346,7 +345,7 @@ export const creativeProjects = {
                         headspace. I recorded some ambient sound notes on Garageband and added the sound every time a
                         new brush stroke started on the screen. </p>
                     <p>Here are some examples of user testing the project:</p>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/ambient-watercolor-9.gif" alt="9" className="image"/>
                         <img src="/assets/ambient-watercolor-10.gif" alt="10" className="image"/>
                         <img src="/assets/ambient-watercolor-11.gif" alt="11" className="image"/>
@@ -380,7 +379,7 @@ export const creativeProjects = {
                     <p>I began ideating the clock through sketching. I wanted the clock to have a minimalist shape that
                         had LEDs behind it, bouncing the light against the wall it hung on. I wanted a soft, ambient
                         light that felt pleasing to look at.</p>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/IMG_0023.jpeg"/>
                         <img src="/assets/IMG_0024.jpeg"/>
                     </div>
@@ -397,7 +396,7 @@ export const creativeProjects = {
                             href="https://www.arduino.cc/reference/en/libraries/sunset/">sunset</a>, to get the time of
                         sunrise and sunset, the Arduino then converts the time into a color value, and sends the color
                         value to the NeoPixels. The clock is powered by a 5V 2A power supply.</p>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/golden_hour.jpeg"/>
                         <img src="/assets/D96D26FF-0452-45F3-8EF2-8D0004525108.jpeg"/>
                     </div>
@@ -406,7 +405,7 @@ export const creativeProjects = {
             {
                 title: 'Final Result',
                 content: <div>
-                    <div className={styles.columnWrapper}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                         <img src="/assets/5W3A7301.jpg"/>
                         <img src="/assets/5W3A7308.jpg"/>
                         <img src="/assets/5W3A7311.jpg"/>
@@ -436,7 +435,7 @@ export const creativeProjects = {
                 </p>
             },
             {
-                content: <div className={styles.columnWrapper}>
+                content: <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                     <img src="/assets/50days/day1.png" alt=""/>
                     <img src="/assets/50days/day2.png" alt=""/>
                     <img src="/assets/50days/day3.png" alt=""/>
@@ -528,7 +527,7 @@ export const creativeProjects = {
                     pages, but kept the author of those elements anonymous to replicate how a physical yearbook would be
                     signed.
                 </p>
-                <div className={styles.columnWrapper}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                     <img src="/assets/yearbook_sketch1.png" alt="yearbook sketch"/>
                     <img src="/assets/yearbook_sketch2.png" alt="yearbook sketch"/>
                     <img src="/assets/yearbook_sketch3.png" alt="yearbook sketch"/>
@@ -558,10 +557,7 @@ export const creativeProjects = {
         imageUrl: 'verdant_cover.png',
         link: <a target="_blank" href="https://ddonyu.itch.io/verdant">Demo</a>,
         sections: []
-    }
-};
-
-export const professionalProjects = {
+    },
     'processing-collaborative-editor': {
         name: 'Processing Collaborative Editor',
         imageUrl: 'processing-collab-editor.png',
@@ -715,7 +711,7 @@ export const professionalProjects = {
         </p>,
         sections: [{
             title: 'Campaigns',
-            content: <div className={styles.columnWrapper}>
+            content: <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                 <div>
                     <img src="/assets/square_1.png" alt="Squareup.com"/>
                     <a target="_blank" href="https://squareup.com/ie/en/campaign/everything-almost">View</a>
@@ -752,7 +748,7 @@ export const professionalProjects = {
         sections: [
             // {
             //     title: 'Web Payments SDK',
-            //     content: <div className={styles.columnWrapper}></div>
+            //     content: <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]"></div>
             // }
         ],
     },
@@ -770,7 +766,7 @@ export const professionalProjects = {
         </p>,
         sections: [{
             title: 'Sample Screens',
-            content: <div className={styles.columnWrapper}>
+            content: <div className="grid grid-cols-1 md:grid-cols-2 gap-[1em]">
                 <div>
                     <img src="/assets/kodak_moments_1.png" alt="KodakMoments.com"/>
                     <p>The Home Page of the Kodak Moments. The user first enters the website here and is show the latest
@@ -807,53 +803,4 @@ export const professionalProjects = {
             </div>
         }],
     },
-    // 'grappling-inhouse': {
-    //     name: 'Grappling Inhouse',
-    //     imageUrl: 'gih-1.png',
-    //     summary: <p>
-    //         Grappling-InHouse.com is a social media website that lets recreational Grappling gyms create leagues, teams,
-    //         and tournaments. It is a online community that brings together casual fighters who enjoy participating in
-    //         competitive atmosphere. Since the intended users were had various backgrounds, I wanted to ensure there was
-    //         simple and easy navigation. I wanted the design to look clean and simple to be unintimidating to users who
-    //         were used to analog organization of these leagues. Visit this website at grappling-inhouse.com.
-    //     </p>,
-    //     sections: [{
-    //         title: 'Sample Screens',
-    //         content: <div className={styles.columnWrapper}>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_1.png" alt="KodakMoments.com"/>
-    //                 <p>The Home Page of the Kodak Moments. The user first enters the website here and is show the latest
-    //                     discounts and featured products.</p>
-    //             </div>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_2.png" alt="KodakMoments.com"/>
-    //                 <p>The Product Description Page of customized Canvas Prints. Users can see a sample of the quality
-    //                     of the products and can choose a size to create a print with.</p>
-    //             </div>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_3.png" alt="KodakMoments.com"/>
-    //                 <p>The Upload page allows users to upload their desired images to the placed on the product. Users
-    //                     can upload as many photos as they want, and all uploaded images be saved for use on other
-    //                     products.</p>
-    //             </div>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_4.png" alt="KodakMoments.com"/>
-    //                 <p>The Editing page is where users can crop, rotate, or apply filters to their photos.</p>
-    //             </div>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_5.png" alt="KodakMoments.com"/>
-    //                 <p>The Preview page is where users can view a 3D preview of their product and confirm their changes
-    //                     before adding it to their cart.</p>
-    //             </div>
-    //             <div>
-    //                 <img src="/assets/kodak_moments_6.png" alt="KodakMoments.com"/>
-    //                 <p>Once the user adds their product to their cart, they are redirected to the Cart page. They can
-    //                     continue to create more products and add it to their Cart. When they are ready to purchase, they
-    //                     can return to this page by clicking the Card icon in the top right of the page, and continue to
-    //                     checkout.</p>
-    //             </div>
-    //
-    //         </div>
-    //     }],
-    // },
 }

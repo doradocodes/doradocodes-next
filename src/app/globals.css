@@ -1,9 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Redaction10';
+    src: url('/font/Redaction10-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'Redaction20';
+    src: url('/font/Redaction20-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Redaction35';
+    src: url('/font/Redaction35-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Redaction10';
+    src: url('/font/Redaction10-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Redaction50';
+    src: url('/font/Redaction50-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Redaction70';
+    src: url('/font/Redaction70-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Redaction100';
+    src: url('/font/Redaction100-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 :root {
-    --font-color: white;
+    --font-color: #171717;
     --font-color-dark: #4f4f4f;
     --font-color-header: white;
-    --font-size: 16px;
-    --background-color: #f6f6f6;
+    --font-size: 18px;
+    --background-color: #f0f2f6;
     --blue-1: #0375CB;
     --blue-2: #61BCFC;
     --blue-3: #CFE6F7;
@@ -25,35 +79,50 @@ body {
     height: 100%;
     max-width: 100vw;
     overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 body {
     background: var(--background-color);
 
     font-size: var(--font-size);
-    line-height: 120%;
     vertical-align: middle;
     color: var(--font-color);
     scroll-behavior: smooth;
 
     display: flex;
-    padding: 2rem;
 
     height: 100%;
     overflow: hidden;
+    font-family: system-ui, sans-serif;
 }
 
-@media (max-width: 768px) {
-    body {
-        padding: 1rem;
-    }
-}
-
-h1, h2, h3, h4, h5, h6 {
-    font-size: 2em;
-    font-weight: normal;
-    font-weight: 800;
+h1 {
     line-height: 100%;
+}
+
+.redaction10 {
+    font-family: 'Redaction10', serif;
+}
+
+.redaction20 {
+    font-family: 'Redaction20', serif;
+}
+
+.redaction35 {
+    font-family: 'Redaction35', serif;
+}
+
+.redaction50 {
+    font-family: 'Redaction50', serif;
+}
+
+.redaction70 {
+    font-family: 'Redaction70', serif;
+}
+
+.redaction100 {
+    font-family: 'Redaction100', serif;
 }
 
 a {
@@ -61,16 +130,6 @@ a {
     color: inherit;
     text-decoration: none;
     display: inline-block;
-    font-weight: 600;
-}
-
-a:not(.home-link):hover:after {
-    content: '|';
-    position: absolute;
-    top: -0.05em;
-    right: -0.75em;
-    animation: flashing 0.5s infinite;
-    /*color: var(--blue-1);*/
 }
 
 .home-link {
@@ -171,26 +230,23 @@ button:hover {
 }
 
 .page {
-    max-width: var(--content-max-width);
     overflow: auto;
-    width: calc(100% - 4rem);
-    padding: 2rem 0;
+    width: 100%;
+    padding: 2rem;
     margin-bottom: 2rem;
-    /*flex: 1 0 auto;*/
+    min-height: 100%;
 }
 
 .page.white-background {
     padding: 3rem;
     background: var(--background-color);
-    border-radius: 2rem;
     color: var(--font-color-dark);
     box-shadow: var(--shadow);
 }
 
 @media (max-width: 768px) {
     .page {
-        padding: 1.5rem 0;
-        width: calc(100% - 2rem);
+        padding: 1rem;
     }
     .page.white-background {
         padding: 1.5rem;
@@ -396,5 +452,20 @@ ul li {
     }
     100% {
         transform: translate(-50%, 0px);
+    }
+}
+
+.link {
+    font-weight: bold;
+    &:after {
+        content: "↗";
+        margin-left: 0.5rem;
+        transition: all ease 0.3s;
+        display: inline-block;
+    }
+    &:hover {
+        &:after {
+            transform: translate(3px, -3px);
+        }
     }
 }

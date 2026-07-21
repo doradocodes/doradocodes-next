@@ -1,41 +1,137 @@
-import styles from './page.module.css';
-import {creativeProjects, professionalProjects} from './../../data/projects.js';
+'use client';
+
+import {useEffect, useRef, useState} from 'react';
 import Link from "next/link";
-import R3FDComponent from "@/components/R3FComponent/R3FComponent";
-import ThreeDComponent from "@/components/ThreeDComponent/ThreeDComponent";
+import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
+import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
+
+const FRAMES = Array.from({length: 35}, (_, i) =>
+    `/assets/folder_animation/folder_animation_${String(i + 2).padStart(5, '0')}.png`
+);
 
 export default function ProjectsPage() {
-    return <div className="page">
+    const pageRef = useRef(null);
+    const targetRef = useRef(null);
+    const animRef = useRef(null);
 
-        <h2 className={styles.gridTitle} id="professional-projects">Professional Work</h2>
-        <div className={styles.grid}>
-            {
-                Object.keys(professionalProjects).map((id, i) => {
-                    const project = professionalProjects[id];
-                    return <Link key={i} className={styles.project} href={`/project/${id}`}>
-                        <img loading="lazy" className={styles.projectImage} src={`/assets/${project.imageUrl}`} alt={project.name}/>
-                        {/*<R3FDComponent image={`assets/${project.imageUrl}`} />*/}
-                        {/*<ThreeDComponent />*/}
-                        <span className={styles.projectName}>{project.name}</span>
-                    </Link>
-                })
+    const [projects, setProjects] = useState([]);
+    const [error, setError] = useState(null);
+    const [hoverImage, setHoverImage] = useState(null);
+    const [mousePos, setMousePos] = useState({x: 0, y: 0});
+    const [loaded, setLoaded] = useState(false);
+    const [loadingHidden, setLoadingHidden] = useState(false);
+    const [contentVisible, setContentVisible] = useState(false);
+    const posRef = useRef({x: 0, y: 0});
+    const rafRef = useRef(null);
+    const imgElRef = useRef(null);
+
+    useEffect(() => {
+        fetch('/api/work?type=work')
+            .then(res => {
+                if (!res.ok) throw new Error('Failed to fetch projects');
+                return res.json();
+            })
+            .then(data => {
+                setProjects(data);
+                const urls = data.map(p => p.imageUrl ?? null).filter(Boolean);
+                const promises = urls.map(url => new Promise(resolve => {
+                    const img = new Image();
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                    img.src = url;
+                }));
+                Promise.all(promises);
+                loadContent();
+            })
+            .catch(error => {
+                console.log(error);
+                setError(error);
+                setProjects([]);
+                loadContent();
+            });
+    }, []);
+
+    useEffect(() => {
+        // start the loading canvas animation
+        animRef.current?.start();
+    }, []);
+
+    useEffect(() => {
+        const onMouseMove = (e) => {
+            posRef.current = {x: e.clientX, y: e.clientY};
+            if (!rafRef.current) {
+                rafRef.current = requestAnimationFrame(() => {
+                    setMousePos({...posRef.current});
+                    rafRef.current = null;
+                });
             }
+        };
+        window.addEventListener('mousemove', onMouseMove);
+        return () => window.removeEventListener('mousemove', onMouseMove);
+    }, []);
 
+    function loadContent() {
+        setLoaded(true);
+        setTimeout(() => {
+            setLoadingHidden(true);
+            requestAnimationFrame(() => setContentVisible(true));
+        }, 600);
+    }
+
+    return <div className="page" ref={pageRef}>
+        {/* Loading canvas — fixed center */}
+        <div
+            className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] transition-all duration-[600ms] ease-in-out ${loaded ? 'opacity-0 blur-[10px]' : ''} ${loadingHidden ? 'hidden' : ''}`}
+        >
+            <CanvasAnimation ref={animRef} frames={FRAMES} className="w-full h-auto" fps={20} repeat/>
         </div>
 
-        <h2 className={styles.gridTitle} id="creative-projects">Creative Projects</h2>
-        <div className={styles.grid}>
-            {
-                Object.keys(creativeProjects).map((id, i) => {
-                    const project = creativeProjects[id];
-                    return <Link key={i} className={styles.project} href={`/project/${id}`}>
-                        <img loading="lazy" className={styles.projectImage} src={`/assets/${project.imageUrl}`} alt={project.name}/>
-                        {/*<R3FDComponent image={`assets/${project.imageUrl}`} />*/}
-                        <span className={styles.projectName}>{project.name}</span>
-                    </Link>
-                })
+        <div
+            className={`transition-opacity ease-out duration-300 ${loadingHidden ? '' : 'hidden'} ${contentVisible ? '' : 'opacity-0'}`}>
+            <Breadcrumb items={[
+                {label: 'Dora Do', href: '/', icon: true},
+                {label: 'Work', href: '/work', icon: true},
+            ]}/>
+
+            {error ? <>
+                    <p>There was an error loading projects.</p>
+                </>
+                :
+                <>
+                    <ul>
+                        {projects.map((project, i) => {
+                            const imageUrl = project.imageUrl ?? null;
+                            const name = project.name ?? 'Untitled';
+                            const slug = project.slug ?? project.id;
+                            return <li key={project.id ?? i}>
+                                <Link
+                                    href={`/project/${slug}`}
+                                    onMouseEnter={() => imageUrl && setHoverImage(imageUrl)}
+                                    onMouseLeave={() => setHoverImage(null)}
+                                >
+                            <span
+                                className="w-full block text-3xl md:text-5xl font-serif font-medium redaction10"
+                                onMouseEnter={e => e.currentTarget.classList.add('redaction50')}
+                                onMouseLeave={e => e.currentTarget.classList.remove('redaction50')}
+                            >{name}</span>
+                                </Link>
+                            </li>;
+                        })}
+                    </ul>
+
+                    {hoverImage && (
+                        <img
+                            ref={imgElRef}
+                            src={hoverImage}
+                            alt=""
+                            className="fixed pointer-events-none w-[30vw] rounded h-auto object-cover z-50"
+                            style={{left: mousePos.x, top: mousePos.y}}
+                            decoding="async"
+                            loading="eager"
+                        />
+                    )}
+                </>
             }
         </div>
-
-    </div>
+    </div>;
 }
