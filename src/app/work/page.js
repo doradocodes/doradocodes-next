@@ -33,7 +33,7 @@ export default function ProjectsPage() {
             })
             .then(data => {
                 setProjects(data);
-                const urls = data.map(getImageUrl).filter(Boolean);
+                const urls = data.map(p => p.imageUrl ?? null).filter(Boolean);
                 const promises = urls.map(url => new Promise(resolve => {
                     const img = new Image();
                     img.onload = resolve;
