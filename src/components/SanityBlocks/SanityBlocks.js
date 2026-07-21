@@ -12,7 +12,7 @@ const components = {
         normal: ({ children }) => <p className="col-span-full">{children}</p>,
     },
     list: {
-        bullet: ({ children }) => <ul className="col-span-full list-disc [&>li]:mb-2">{children}</ul>,
+        bullet: ({ children }) => <ul className="col-span-full list-disc [&>li]:mb-2 pl-[1em]">{children}</ul>,
         number: ({ children }) => <ol className="col-span-full list-decimal ml-[1em] [&>li]:mb-2">{children}</ol>,
     },
     marks: {

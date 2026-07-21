@@ -18,12 +18,12 @@ export default function Breadcrumb({ items }) {
                             key={`item-${i}`}
                             href={item.href}
                             frames={FRAMES}
-                            canvasClassName="max-w-full w-[20px] md:w-[30px] h-auto cursor-pointer pb-2"
+                            canvasClassName="max-w-full w-[20px] md:w-[30px] h-auto cursor-pointer"
                             fps={60}
                             soundEffect="audio/switch_005.ogg"
                         >
                             <h1
-                                className="w-full block text-xl md:text-2xl font-serif font-medium redaction35 max-w-[200px] md:max-w-[unset]"
+                                className="w-full block text-xl md:text-2xl font-serif font-medium redaction35 max-w-[200px] md:max-w-[unset] md:mt-0.5"
                                 onMouseEnter={e => e.currentTarget.classList.add('redaction50')}
                                 onMouseLeave={e => e.currentTarget.classList.remove('redaction50')}
                             >

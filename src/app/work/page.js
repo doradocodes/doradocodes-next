@@ -125,7 +125,7 @@ export default function ProjectsPage() {
                             ref={imgElRef}
                             src={hoverImage}
                             alt=""
-                            className="fixed pointer-events-none w-[20vw] h-auto object-cover z-50"
+                            className="fixed pointer-events-none w-[30vw] rounded h-auto object-cover z-50"
                             style={{left: mousePos.x, top: mousePos.y}}
                             decoding="async"
                             loading="eager"

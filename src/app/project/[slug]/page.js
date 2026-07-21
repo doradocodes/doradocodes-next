@@ -6,8 +6,8 @@ import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import SanityBlocks from "@/components/SanityBlocks/SanityBlocks";
 import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
 
-function getSectionId(title = '') {
-    return title.toLowerCase().replace(/\s/g, '-');
+function getSectionId(title) {
+    return (title ?? '').toLowerCase().replace(/\s/g, '-');
 }
 
 const FRAMES = Array.from({ length: 35 }, (_, i) =>
