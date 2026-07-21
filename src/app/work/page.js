@@ -3,7 +3,6 @@
 import {useEffect, useRef, useState} from 'react';
 import Link from "next/link";
 import CanvasAnimation from "@/components/CanvasAnimation/CanvasAnimation";
-import {getImageUrl} from "@/utils/notion";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 
 const FRAMES = Array.from({length: 35}, (_, i) =>
@@ -101,7 +100,7 @@ export default function ProjectsPage() {
                 <>
                     <ul>
                         {projects.map((project, i) => {
-                            const imageUrl = getImageUrl(project);
+                            const imageUrl = project.imageUrl ?? null;
                             const name = project.name ?? 'Untitled';
                             const slug = project.slug ?? project.id;
                             return <li key={project.id ?? i}>

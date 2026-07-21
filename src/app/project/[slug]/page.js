@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { use, useEffect, useRef, useState } from 'react';
 import Image from "next/image";
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import SanityBlocks from "@/components/SanityBlocks/SanityBlocks";
@@ -14,7 +14,8 @@ const FRAMES = Array.from({ length: 35 }, (_, i) =>
     `/assets/folder_animation/folder_animation_${String(i + 2).padStart(5, '0')}.png`
 );
 
-export default function ProjectPage({ params }) {
+export default function ProjectPage({ params: paramsPromise }) {
+    const params = use(paramsPromise);
     const animRef = useRef(null);
     const pageRef = useRef(null);
 

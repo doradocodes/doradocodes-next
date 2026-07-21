@@ -11,7 +11,7 @@ export default function Breadcrumb({ items }) {
     return (
         <div className="flex flex-col md:flex-row mb-10">
             {items.map((item, i) => (
-                <div className="flex">
+                <div key={i} className="flex">
                     {i > 0 && <NavArrowRight key={`arrow-${i}`} className="mb-1 md:mt-1" width="3rem" height="1.5rem" />}
                     {item.icon ?
                         <CanvasAnimationLink

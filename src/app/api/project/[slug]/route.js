@@ -1,7 +1,8 @@
 import { client, urlFor } from '@/lib/sanity';
 
-export async function GET(request, { params }) {
+export async function GET(request, { params: paramsPromise }) {
     try {
+        const { slug } = await paramsPromise;
         const project = await client.fetch(
             `*[_type == "project" && slug.current == $slug][0] {
                 _id, name, slug, type, "image": image { asset->{ url, metadata { dimensions { width, height }, lqip } } }, summary, tags, links,
@@ -14,7 +15,7 @@ export async function GET(request, { params }) {
                     }
                 }
             }`,
-            { slug: params.slug }
+            { slug }
         );
         if (!project) return Response.json({ error: 'Not found' }, { status: 404 });
         return Response.json({
