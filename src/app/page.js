@@ -15,6 +15,9 @@ export default function Home() {
     const loadedRef = useRef(0);
     const audioRef = useRef(null);
     const [ready, setReady] = useState(false);
+    const [workVisible, setWorkVisible] = useState(false);
+    const [artVisible, setArtVisible] = useState(false);
+    const [cvVisible, setCvVisible] = useState(false);
     const [hoverTitle, setHoverTitle] = useState(false);
 
     useEffect(() => {
@@ -57,37 +60,38 @@ export default function Home() {
                 { 'opacity-0 blur-xl translate-y-4': !ready },
                 { 'opacity-100 blur-0 translate-y-0': ready },
             ])}>Full-stack software engineer, designer, educator, and artist. <br/> Rooted in education and thoughtful experiences.</p>
-            <div
-                className={clsx(
-                    'w-full transition-all duration-1000 delay-500 cursor-default select-none',
-                    ready ? 'opacity-100 blur-0 translate-y-0' : 'opacity-0 blur-xl translate-y-4',
-                )}
-            >
+            <div className="w-full cursor-default select-none">
                 <div className="gap-4 md:gap-10 flex justify-center items-center">
-                    <a href="/work" onClick={(e) => handleNav(e, '/work')} className={`transition-all duration-700 ${ready ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-16'}`}>
+                    <a href="/work" onClick={(e) => handleNav(e, '/work')} className={`transition-all duration-700 ${workVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
                             fps={60}
                             onLoad={onLoad}
+                            onReady={() => setWorkVisible(true)}
+                            startDelay={1000}
                         />
                         <label className="text-center w-full block ">Work</label>
                     </a>
-                    <a href="/art" onClick={(e) => handleNav(e, '/art')} className={`transition-all duration-700  ${ready ? 'opacity-100' : 'opacity-0'}`}>
+                    <a href="/art" onClick={(e) => handleNav(e, '/art')} className={`transition-all duration-700 ${artVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:-rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
                             fps={60}
                             onLoad={onLoad}
+                            onReady={() => setArtVisible(true)}
+                            startDelay={1300}
                         />
                         <label className="text-center w-full block ">Art</label>
                     </a>
-                    <a href="/cv" onClick={(e) => handleNav(e, '/cv')} className={`transition-all duration-700  ${ready ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-16'}`}>
+                    <a href="/cv" onClick={(e) => handleNav(e, '/cv')} className={`transition-all duration-700 ${cvVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
                             fps={60}
                             onLoad={onLoad}
+                            onReady={() => setCvVisible(true)}
+                            startDelay={1600}
                         />
                         <label className="text-center w-full block ">CV</label>
                     </a>

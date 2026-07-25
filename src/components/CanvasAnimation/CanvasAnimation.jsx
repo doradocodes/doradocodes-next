@@ -4,7 +4,7 @@ import { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
 
 const FPS = 24;
 
-const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className, fps = FPS, repeat = false, onLoad, soundEffect }, ref) {
+const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className, fps = FPS, repeat = false, onLoad, onReady, soundEffect, startDelay }, ref) {
     const canvasRef = useRef(null);
     const audioRef = useRef(null);
 
@@ -97,6 +97,26 @@ const CanvasAnimation = forwardRef(function CanvasAnimation({ frames, className,
         };
         rafRef.current = requestAnimationFrame(tick);
     };
+
+    const startAnimationReverse = () => {
+        cancelAnimationFrame(rafRef.current);
+        const imgs = imagesRef.current;
+        frameRef.current = imgs.length - 1;
+        const canvas = canvasRef.current;
+        if (canvas && imgs[frameRef.current]?.complete) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(imgs[frameRef.current], 0, 0);
+        }
+        onReady?.();
+        stopAnimation();
+    };
+
+    useEffect(() => {
+        if (startDelay == null) return;
+        const id = setTimeout(startAnimationReverse, startDelay);
+        return () => clearTimeout(id);
+    }, [startDelay]);
 
     useImperativeHandle(ref, () => ({ start: startAnimation, stop: stopAnimation }));
 
