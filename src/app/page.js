@@ -62,7 +62,7 @@ export default function Home() {
             ])}>Full-stack software engineer, designer, educator, and artist. <br/> Rooted in education and thoughtful experiences.</p>
             <div className="w-full cursor-default select-none">
                 <div className="gap-4 md:gap-10 flex justify-center items-center">
-                    <a href="/work" onClick={(e) => handleNav(e, '/work')} className={`transition-all duration-700 ${workVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                    <a href="/work" onClick={(e) => handleNav(e, '/work')} className={`${workVisible ? 'bounce-top' : 'opacity-0'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
@@ -73,7 +73,7 @@ export default function Home() {
                         />
                         <label className="text-center w-full block ">Work</label>
                     </a>
-                    <a href="/art" onClick={(e) => handleNav(e, '/art')} className={`transition-all duration-700 ${artVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                    <a href="/art" onClick={(e) => handleNav(e, '/art')} className={`${artVisible ? 'bounce-top' : 'opacity-0'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:-rotate-3 max-w-full w-[150px] h-auto cursor-pointer"
@@ -84,7 +84,7 @@ export default function Home() {
                         />
                         <label className="text-center w-full block ">Art</label>
                     </a>
-                    <a href="/cv" onClick={(e) => handleNav(e, '/cv')} className={`transition-all duration-700 ${cvVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+                    <a href="/cv" onClick={(e) => handleNav(e, '/cv')} className={`${cvVisible ? 'bounce-top' : 'opacity-0'}`}>
                         <CanvasAnimation
                             frames={FRAMES}
                             className="transition-all duration-500 hover:rotate-3 max-w-full w-[150px] h-auto cursor-pointer"

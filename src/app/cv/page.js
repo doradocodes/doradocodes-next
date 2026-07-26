@@ -1,10 +1,10 @@
-import { client } from '@/lib/sanity';
+import { client, urlFor } from '@/lib/sanity';
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import SanityBlocks from "@/components/SanityBlocks/SanityBlocks";
 
 async function getCV() {
     return client.fetch(`*[_type == "cv"][0] {
-        workExperience, education, grantsAndResidencies, teachingAndCommunity
+        about, profileImage, workExperience, education, grantsAndResidencies, teachingAndCommunity
     }`);
 }
 
@@ -51,6 +51,15 @@ export default async function CVPage() {
         ]} />
 
         <div className="flex flex-col gap-20 max-w-[1200px]">
+            <section className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-10">
+                <h3 id="about" className="font-bold redaction35 text-2xl md:justify-self-end hidden md:block">About</h3>
+                <div className="flex flex-col-reverse md:flex-row items-center md:items-start gap-8 max-w-[800px]">
+                    {cv?.about && <SanityBlocks content={cv.about} />}
+
+                    {cv?.profileImage && <img className="w-full max-w-36 rounded-full block" src={urlFor(cv.profileImage).width(1200).url()} alt="Dora Do profile picture"/>}
+
+                </div>
+            </section>
             <CvSection id="work-experience" title="Work Experience" entries={cv?.workExperience} />
             <CvSection id="education" title="Education" entries={cv?.education} />
             <CvSection id="grants" title="Grants & Residencies" entries={cv?.grantsAndResidencies} />
