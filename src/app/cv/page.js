@@ -56,7 +56,15 @@ export default async function CVPage() {
                 <div className="flex flex-col-reverse md:flex-row items-center md:items-start gap-8 max-w-[800px]">
                     {cv?.about && <SanityBlocks content={cv.about} />}
 
-                    {cv?.profileImage && <img className="w-full max-w-36 rounded-full block" src={urlFor(cv.profileImage).width(1200).url()} alt="Dora Do profile picture"/>}
+                    {cv?.profileImage &&
+                        <img
+                            className="w-full max-w-36 rounded-full block"
+                            src={urlFor(cv.profileImage).width(1200).url()}
+                            alt="Dora Do profile picture"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    }
 
                 </div>
             </section>
