@@ -61,7 +61,7 @@ export default function Home() {
                 { 'opacity-100 blur-0 translate-y-0': ready },
             ])}>Full-stack software engineer, designer, educator, and artist. <br/> Rooted in education and thoughtful experiences.</p>
             <div className="w-full cursor-default select-none">
-                <div className="gap-4 md:gap-10 flex justify-center items-center">
+                <div className="gap-4 md:gap-10 flex justify-center items-center p-4">
                     <a href="/work" onClick={(e) => handleNav(e, '/work')} className={`${workVisible ? 'bounce-top' : 'opacity-0'}`}>
                         <CanvasAnimation
                             frames={FRAMES}

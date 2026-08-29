@@ -1,4 +1,13 @@
 import { client, urlFor } from '@/lib/sanity';
+
+export const metadata = {
+    title: "CV",
+    description: "Curriculum vitae of Dora Do — work experience, education, grants, residencies, teaching, and community involvement.",
+    openGraph: {
+        title: "CV | Dora Do",
+        description: "Work experience, education, grants, residencies, and community involvement.",
+    },
+};
 import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import SanityBlocks from "@/components/SanityBlocks/SanityBlocks";
 

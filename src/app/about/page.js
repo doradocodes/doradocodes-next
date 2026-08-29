@@ -1,3 +1,12 @@
+export const metadata = {
+    title: "About",
+    description: "Dora Do is a Creative Technologist, artist, and educator based in Brooklyn, NY, exploring the intersection of technology and art. B.S. Computer Science from SJSU, M.A. Interactive Media Arts from NYU.",
+    openGraph: {
+        title: "About | Dora Do",
+        description: "Creative Technologist, artist, and educator exploring the intersection of technology and art.",
+    },
+};
+
 export default function About() {
     return <div className="page white-background flex gap-8 flex-col items-center">
         <img className="w-[25vw] max-w-[150px] rounded-full block" src="Dora_Do1_small 2.jpg" alt="Dora Do profile picture"/>
