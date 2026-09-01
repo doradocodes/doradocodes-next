@@ -22,7 +22,7 @@ const components = {
         underline: ({ children }) => <u>{children}</u>,
         'strike-through': ({ children }) => <s>{children}</s>,
         link: ({ value, children }) => (
-            <a href={value?.href} target="_blank" rel="noopener noreferrer">{children}</a>
+            <a className="underline underline-offset-2" href={value?.href} target="_blank" rel="noopener noreferrer">{children}</a>
         ),
     },
     types: {
