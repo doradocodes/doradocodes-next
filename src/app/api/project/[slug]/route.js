@@ -5,7 +5,10 @@ export async function GET(request, { params: paramsPromise }) {
         const { slug } = await paramsPromise;
         const project = await client.fetch(
             `*[_type == "project" && slug.current == $slug][0] {
-                _id, name, slug, type, "image": image { asset->{ url, metadata { dimensions { width, height }, lqip } } }, summary, tags, links,
+                _id, name, slug, type,
+                "image": image { asset->{ url, metadata { dimensions { width, height }, lqip } } },
+                coverVideo{ file{ asset->{ url } }, url },
+                summary, tags, links,
                 sections[]{
                     title,
                     columns,
@@ -18,6 +21,7 @@ export async function GET(request, { params: paramsPromise }) {
             { slug }
         );
         if (!project) return Response.json({ error: 'Not found' }, { status: 404 });
+        const coverVideoUrl = project.coverVideo?.file?.asset?.url || project.coverVideo?.url || null;
         return Response.json({
             id: project._id,
             name: project.name,
@@ -29,6 +33,7 @@ export async function GET(request, { params: paramsPromise }) {
             imageWidth: project.image?.asset?.metadata?.dimensions?.width ?? 1600,
             imageHeight: project.image?.asset?.metadata?.dimensions?.height ?? 900,
             imageLqip: project.image?.asset?.metadata?.lqip ?? null,
+            coverVideoUrl,
             summary: project.summary,
             sections: project.sections,
         });

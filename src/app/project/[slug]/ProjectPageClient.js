@@ -138,7 +138,17 @@ export default function ProjectPageClient({ slug }) {
                         )}
                     </div>
                     <div className="mb-[100vh]">
-                        {project.imageUrl && (
+                        {project.coverVideoUrl ? (
+                            <video
+                                className="w-full max-w-[1000px] h-auto mx-auto overflow-hidden mb-8 object-contain"
+                                src={project.coverVideoUrl}
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                controls
+                            />
+                        ) : project.imageUrl && (
                             <Image
                                 className="w-full max-w-[1000px] h-auto mx-auto overflow-hidden mb-8 object-contain"
                                 src={project.imageUrl}
